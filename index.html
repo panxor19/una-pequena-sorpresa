@@ -1,0 +1,261 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff6e8"><meta name="description" content="Una pequeña sorpresa para ti"><meta name="robots" content="noindex,nofollow"><meta property="og:type" content="website"><meta property="og:title" content="Una pequeña sorpresa"><meta property="og:description" content="Hecho con cariño"><title>Una pequeña sorpresa</title><style>
+*{box-sizing:border-box}body{margin:0;background:#fff6e8;color:#392d2a;font-family:Georgia,serif;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:max(22px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background-image:radial-gradient(circle at 15% 15%,#f4d5d4,transparent 35%),radial-gradient(circle at 90% 90%,#f5e3ba,transparent 40%)}main{width:100%;max-width:420px;text-align:center}.paper{background:#fffdf7;border:1px solid #e9d8c6;border-radius:24px;padding:25px 22px;box-shadow:0 14px 44px #74492a13;position:relative}.tag{font:600 11px system-ui;letter-spacing:2px;text-transform:uppercase;color:#93665d}h1{font-size:clamp(28px,8vw,39px);font-weight:normal;line-height:1.12;margin:12px 0}p{font-size:17px;line-height:1.6;margin:12px 0 22px}button,a.action{display:block;width:100%;border:1px solid transparent;border-radius:14px;background:#984d58;color:white;font:600 16px system-ui;padding:14px;min-height:50px;cursor:pointer;text-decoration:none;touch-action:manipulation}button.alt{background:transparent;color:#78434a;border-color:#e6c9c5;margin-top:9px}button:focus-visible,a:focus-visible{outline:3px solid #62333b;outline-offset:3px}.art{display:block;width:100%;max-width:280px;height:170px;margin:10px auto}.dots{display:flex;justify-content:center;gap:7px;margin:18px}.dots span{width:7px;height:7px;border-radius:9px;background:#d9bbb1}.dots .on{width:24px;background:#984d58}.note{font:12px/1.5 system-ui;color:#86665c}.music{margin:0 auto 14px;background:transparent;border:1px solid #dcc7b8;color:#78434a;width:auto;min-height:44px;padding:8px 15px;font-size:13px}.reveal{animation:in .45s ease both}@keyframes in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}.memory{background:#fff4e6;border:1px solid #eedcca;margin-top:8px;color:#78434a;text-align:left;font-weight:500}.memory[aria-expanded=true]{background:#f7e2df}.memoryText{font:15px/1.5 Georgia;margin:8px 0 12px;text-align:left}.confetti{position:fixed;top:-30px;pointer-events:none;color:#bc6471;animation:fall 4s linear forwards;z-index:3}@keyframes fall{to{transform:translateY(110vh) rotate(300deg);opacity:0}}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}} 
+body{padding:calc(20px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+main{min-width:0}
+.paper{padding:clamp(16px,5vw,25px);box-shadow:0 14px 44px #74492a18,inset 0 0 0 5px #fff9ef}
+.tag{letter-spacing:1.6px;color:#79504a}
+button,a.action{transition:background-color .18s,transform .18s;overflow-wrap:anywhere}
+button:active,a.action:active{transform:scale(.98)}
+button:disabled{opacity:.7;cursor:default}
+a.action{text-align:center}
+.art{height:auto;aspect-ratio:280 / 170;max-width:260px}
+.memory{min-height:44px;padding:10px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.memory::after{content:'';width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin-right:4px;flex:none}
+.memory[aria-expanded=true]::after{transform:rotate(225deg)}
+.memoryText{padding:0 12px}
+.memories{margin-bottom:16px}
+.dots{gap:0;margin:6px 0}
+.dots button{display:grid;place-items:center;width:44px;height:44px;min-height:44px;background:transparent;padding:0}
+.dots span{width:8px;height:8px;background:#ba9186}
+.dots [aria-current=step] span{width:24px;background:#984d58}
+.note{color:#76574e}
+.paper p.note:last-child{margin-bottom:0}
+.confetti-field{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+@media (hover:hover){button:not(:disabled):hover,a.action:hover{filter:brightness(.94)}}
+@media (prefers-reduced-motion:reduce){button,a.action{transition:none}button:active,a.action:active{transform:none}}
+.dedication,.postscript{color:#78434a;font-size:16px;font-style:italic}
+.postscript{padding:12px 14px;background:#faeee2;border-radius:12px;text-align:left}
+.shared-hearts{display:inline-flex;gap:3px;white-space:nowrap;font-style:normal}
+.opening-paper{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .opening .opening-paper{animation:paper-rise .36s ease-out both}
+  .window-light{animation:window-on .44s ease-out both}
+  .window-light+.window-light{animation-delay:.2s}
+  .memory[aria-expanded=true] .memory-icon{animation:icon-bounce .28s ease-out}
+  .memoryText:not([hidden]){animation:in .24s ease-out}
+  .seal-black{animation:seal-black .46s ease-out both}
+  .seal-white{animation:seal-white .46s ease-out both}
+}
+@keyframes paper-rise{from{opacity:0;transform:translateY(10px)}30%{opacity:1}to{opacity:1;transform:translateY(-23px)}}
+@keyframes window-on{from{fill:#79636a}65%{fill:#fff8d0}to{fill:#ffe1a0}}
+@keyframes icon-bounce{50%{transform:translateY(-3px) scale(1.14)}}
+@keyframes seal-black{from{opacity:0;transform:translate(-22px,-14px)}to{opacity:1;transform:none}}
+@keyframes seal-white{from{opacity:0;transform:translate(22px,-14px)}to{opacity:1;transform:none}}
+.memory-icon{display:inline-block;margin-right:5px}
+.memory-label{flex:1}
+</style></head><body><main><button class="music" id="music" hidden>♫ Activar música</button><audio id="audio" preload="none" loop></audio><section class="paper" id="card"></section><nav class="dots" id="dots" aria-label="Escenas de la carta"></nav><div class="note">Hecho con cariño, solo para ti ♡</div></main>
+<div class="confetti-field" id="confetti" aria-hidden="true"></div><script>
+const dog=`<svg class="art" viewBox="0 0 280 170" role="img" aria-label="Perrito blanco de orejas negras con una carta y un pajarito amarillo"><ellipse cx="140" cy="151" rx="104" ry="8" fill="#eddfcc"/><path d="M40 139C26 119 29 78 46 54S100 14 150 14s93 25 100 66c5 29-11 50-20 59z" fill="#faeee2"/><path d="M55 88v14m-7-7h14m170-28v14m-7-7h14" stroke="#bd8571" stroke-width="2" stroke-linecap="round"/><g stroke="#332b28" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M103 123q-24-12-32-3q12 15 34 14" fill="white"/><ellipse cx="124" cy="119" rx="36" ry="26" fill="white"/><ellipse cx="105" cy="145" rx="24" ry="9" fill="white"/><path d="M113 93q-32 1-33-36q-1-36 35-37q28-3 40 24q35-1 39 22q4 28-41 28z" fill="white"/><path d="M107 40q-24-9-24 21t18 32q14-1 13-21z" fill="#332b28"/><ellipse cx="149" cy="71" rx="9" ry="4" fill="#f7d8d3" stroke="none"/><ellipse cx="187" cy="64" rx="10" ry="7" fill="#332b28"/><path d="M139 52v5m18 24q8 5 15 0" fill="none"/><path d="M115 98h32" stroke="#b64b53" stroke-width="7"/><rect x="130" y="104" width="61" height="40" rx="3" fill="#f2c9c6"/><g class="opening-paper" fill="#fffaf1" stroke="#96575e" stroke-width="1.5"><rect x="141" y="106" width="39" height="24" rx="2"/><path d="M148 113h23m-23 5h17" fill="none"/></g><path class="envelope-flap" d="m131 106 30 24 29-24z" fill="#fae3dc" stroke="#986268" style="transform-origin:161px 106px"/><path d="M161 130c-16-10-5-20 0-12 5-8 16 2 0 12" fill="#b64b53" stroke="none"/><path d="M112 119q9 10 24 1" fill="none"/><path d="M222 129q-14-19 0-24l-6-10 12 5 5-10 4 14q16 8 2 25z" fill="#f4d35e"/><path d="m227 130-4 10m10-10 4 10m-9-22h1" fill="none"/></g><path d="M45 46c-20-11-7-24 0-13 7-11 20 2 0 13M235 52c-20-11-7-24 0-13 7-11 20 2 0 13" fill="#c46e78"/></svg>`;
+const sky=`<svg class="art" viewBox="0 0 280 170" role="img" aria-label="Dos casitas iluminadas bajo la misma luna"><rect x="4" y="4" width="272" height="160" rx="22" fill="#393e59"/><circle cx="140" cy="44" r="23" fill="#fbe5aa"/><circle cx="150" cy="37" r="22" fill="#393e59"/><g fill="#fff1c4"><circle cx="40" cy="28" r="2"/><circle cx="225" cy="32" r="3"/><circle cx="79" cy="48" r="2"/><circle cx="195" cy="60" r="2"/></g><path d="M15 142Q70 112 140 142T265 142v20H15" fill="#697283"/><g stroke="#272d41" stroke-width="2"><path d="M34 145V98l38-28 38 28v47z" fill="#e9c6b9"/><path d="M27 100l45-36 45 36" stroke="#e6a6a2" stroke-width="6" fill="none"/><path d="M174 145V98l38-28 38 28v47z" fill="#e9c6b9"/><path d="m167 100 45-36 45 36" stroke="#e6a6a2" stroke-width="6" fill="none"/><rect class="window-light" x="60" y="106" width="24" height="24" fill="#ffe1a0"/><rect class="window-light" x="200" y="106" width="24" height="24" fill="#ffe1a0"/><path d="M72 107v22m-11-11h22m129-11v22m-11-11h22" stroke="#ad785c" stroke-width="1.5"/></g><path d="M140 108c-28-17-10-37 0-19 10-18 28 2 0 19" fill="#e9a2a5"/></svg>`;
+const heart=`<svg class="art" viewBox="0 0 280 170" role="img" aria-label="Sobre rosa con un sello de corazón y estrellas">
+  <ellipse cx="140" cy="147" rx="96" ry="8" fill="#eddfcc"/>
+  <rect x="34" y="9" width="212" height="133" rx="60" fill="#f9ebe3"/>
+  <path d="M57 47v18m-9-9h18m155 41v20m-10-10h20m-17-73v12m-6-6h12" stroke="#ad685e" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="66" cy="100" r="3" fill="#d49c60"/><circle cx="199" cy="61" r="3" fill="#d49c60"/>
+  <g transform="rotate(-8 140 91)" stroke="#96575e" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="86" y="57" width="108" height="69" rx="8" fill="#f5cfc9"/>
+    <path d="m89 120 41-34m60 34-41-34" fill="none"/>
+    <path d="m88 63 44 34q8 6 16 0l44-34" fill="#fae3dc"/>
+    <path d="M140 102c-24-14-9-31 0-18 9-13 24 4 0 18" fill="#b65966" stroke="none"/>
+  </g>
+</svg>`; 
+const screens=[['Una pequeña sorpresa',dog,'Para mi bonita','Hay algo que quiero preguntarte, pero antes quiero mostrarte una cosita.','Abrir mi carta ♡'],['01 · A la distancia',sky,'Bajo el mismo cielo','Aunque estemos lejos y todavía no podamos abrazarnos, me gusta saber que estás ahí. La distancia no impide que nos acompañemos.','Continuar'],['02 · Lo cotidiano',dog,'Las pequeñas cosas','Toca cada una de estas pequeñas cosas que hacen especiales mis días contigo.','Seguir leyendo'],['03 · Una carta para ti',heart,'Mi bonita…','Todavía no tenemos fotos juntos ni recuerdos de caminar de la mano. Pero tenemos nuestras conversaciones, nuestras risas y esa forma tan bonita de acompañarnos cada día. Me gusta compartir mi tiempo contigo y me gustaría seguir construyendo nuestra historia, a nuestro ritmo.','Tengo una pregunta…'],['04 · Una vez más',dog,'¿Quieres volver a ser mi novia?','Me gustaría volver a elegirnos y seguir descubriendo lo que podemos construir juntos.','Sí, quiero ♡']];
+
+const memories=[['☀ Nuestros días','Me gusta que podamos compartir hasta las cosas más sencillas de nuestro día.'],['☾ Nuestra compañía','Incluso estando lejos, es bonito sentir que podemos estar presentes el uno para el otro.'],['♡ Lo que viene','Tengo ganas de seguir haciendo recuerdos contigo.']];
+﻿// Completar solo con un archivo de audio autorizado o un enlace externo aprobado.
+const CONFIG = { audio: '', musicLink: '', phone: '' };
+const card = document.querySelector('#card');
+const notesArt = '<svg class="art" viewBox="0 0 280 170" role="img" aria-label="Pajarito rodeado de mensajes"><ellipse cx="140" cy="85" rx="111" ry="73" fill="#faeee2"/><g stroke="#96575e" stroke-width="2" stroke-linejoin="round"><path d="M42 48h77v36H76l-14 13V84H42z" fill="#fffaf1"/><path d="M54 60h51M54 70h35" stroke-linecap="round"/><path d="M171 36h66v36h-18v13l-14-13h-34z" fill="#f5cfc9"/></g><path d="M204 65c-20-12-7-24 0-14 7-10 20 2 0 14" fill="#b65966"/><g stroke="#332b28" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M118 132q-14-17 4-32l-5-15 13 8 9-14 4 17q21 4 22 17l12 6-13 3q-5 18-37 14z" fill="#f4d35e"/><path d="m132 136-7 12m19-12 5 10m-4-38h1m-21 11q8 8 16 2" fill="none"/></g></svg>';
+const letterArt = '<svg class="art" viewBox="0 0 280 170" role="img" aria-label="Carta desplegada sobre un sobre rosa"><ellipse cx="140" cy="85" rx="103" ry="74" fill="#faeee2"/><g stroke="#96575e" stroke-width="2.5" stroke-linejoin="round"><path d="m73 91 67-54 67 54v55H73z" fill="#eab7b4"/><g transform="rotate(-8 140 77)"><rect x="99" y="21" width="84" height="108" rx="5" fill="#fffaf1"/><path d="M115 65h52m-52 12h52m-52 12h35" stroke="#c8998d" stroke-linecap="round"/><path d="M141 55c-20-10-7-24 0-14 7-10 20 4 0 14" fill="#b65966" stroke="none"/></g><path d="m73 91 67 31 67-31v55H73z" fill="#f5cfc9"/><path d="m74 145 43-33m89 33-43-33" fill="none"/></g></svg>';
+const questionArt = dog.replace('M235 52c-20-11-7-24 0-13 7-11 20 2 0 13', '');
+const happyArt = dog.replace('</svg>', '<path d="M137 18c-14-8-5-16 0-9 5-7 14 1 0 9m71 73c-13-8-5-15 0-9 5-6 13 1 0 9m-146 35c-12-6-4-14 0-8 4-6 12 2 0 8" fill="#b65966"/></svg>');
+const sharedHearts = '<span class="shared-hearts" role="img" aria-label="Corazón negro de Héctor y corazón blanco de mi bonita">🖤🤍</span>';
+const sealedArt = happyArt.replace(
+  '<path d="M161 130c-16-10-5-20 0-12 5-8 16 2 0 12" fill="#b64b53" stroke="none"/>',
+  '<g stroke="none" aria-hidden="true"><path class="seal-black" d="M153 132c-12-7-5-15 0-9 5-6 12 2 0 9" fill="#332b28"/><path class="seal-white" d="M169 132c-12-7-5-15 0-9 5-6 12 2 0 9" fill="#fffdf7" stroke="#96575e" stroke-width="1"/><path d="m201 121 8-3m-7 11 8 2" stroke="#ad685e" stroke-width="2" stroke-linecap="round"/></g>'
+);
+screens[1][3] = [screens[1][3], 'Me gusta ese ratito en que nos contamos cómo va el día. Hasta en los días tranquilos, saber de ti me alegra.'];
+screens[2][1] = notesArt;
+screens[3][1] = letterArt;
+screens[3][3] = [
+  'Mi bonita, todavía me queda pendiente una foto contigo y saber cómo se siente caminar de tu mano. Mientras tanto, hay algo nuestro que me encanta: mi corazón negro y tu corazón blanco. Me da ternura verlos juntos porque enseguida pienso en nosotros dos.',
+  'Me gusta que podamos empezar hablando de cualquier cosa del día y terminar riéndonos. Hasta lo más simple me dan ganas de contártelo a ti. Si tuviera que guardar algo de esta etapa, guardaría esos ratitos y, al lado, nuestros dos corazoncitos. 🖤🤍',
+  'Hay cosas bien sencillas que me gustan de estar contigo: hacernos un ratito para hablar, escucharte cuando el día se te hace largo y poder decirte «te extrañé hoy» con toda confianza.',
+  'Aunque estemos lejos, me hace feliz pensar que conocí por internet a una chica tan bonita y que hoy puedo decirle que la amo mucho. Me encanta que nuestra historia haya empezado así, y tengo muchas ganas de seguir compartiendo cosas contigo. 🖤🤍',
+  'Quería que supieras todo esto antes de hacerte la pregunta, mi bonita. A veces entre mensajes se me quedan cosas por decirte, y hoy quería tomarme el tiempo de escribirte cuánto me importas.'
+];
+screens[4][1] = questionArt;
+memories[0][1] += ' Me encanta que cualquier tema termine dándonos conversación.';
+memories[1][1] += ' Me gusta el tiempo que nos hacemos para escucharnos.';
+memories[2][1] += ' Y me dan ganas de algo más sencillo: seguir riéndonos juntos.';
+const dots = document.querySelector('#dots');
+const audio = document.querySelector('#audio');
+const music = document.querySelector('#music');
+const confetti = document.querySelector('#confetti');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const openMemories = new Set();
+let step = 0;
+
+if (CONFIG.audio) {
+  audio.src = CONFIG.audio;
+  music.hidden = false;
+  music.addEventListener('click', async () => {
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+    try {
+      await audio.play();
+    } catch {
+      if (!music.disabled) music.textContent = '♫ Reintentar música';
+    }
+  });
+  audio.addEventListener('play', () => { music.textContent = '♫ Pausar música'; });
+  audio.addEventListener('pause', () => { music.textContent = '♫ Activar música'; });
+  audio.addEventListener('error', () => {
+    music.textContent = 'Música no disponible';
+    music.disabled = true;
+  });
+} else if (CONFIG.musicLink) {
+  const link = document.createElement('a');
+  link.className = 'action music';
+  link.href = CONFIG.musicLink;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = '♫ Escuchar la canción';
+  music.replaceWith(link);
+}
+
+function focusTitle() {
+  card.querySelector('h1').focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
+function goTo(scene) {
+  confetti.replaceChildren();
+  step = scene;
+  render();
+  focusTitle();
+}
+
+function renderNavigation() {
+  dots.innerHTML = screens.map((scene, index) =>
+    `<button type="button" aria-label="${scene[2].startsWith('¿') ? 'Una pregunta' : scene[2]}" ${index === step ? 'aria-current="step"' : ''}><span></span></button>`
+  ).join('');
+  Array.from(dots.children).forEach((button, index) => {
+    button.onclick = () => goTo(index);
+  });
+}
+
+function render() {
+  const [label, art, title, description, next] = screens[step];
+  const isQuestion = step === screens.length - 1;
+  const memoryCards = step === 2 ? `<div class="memories">${memories.map(([name, content], index) => {
+    const expanded = openMemories.has(index);
+    return `<button class="memory" aria-expanded="${expanded}" aria-controls="mem${index}"><span class="memory-icon" aria-hidden="true">${name.slice(0, 1)}</span><span class="memory-label">${name.slice(2)}</span></button>
+      <div class="memoryText" id="mem${index}" ${expanded ? '' : 'hidden'}>${content}</div>`;
+  }).join('')}</div>` : '';
+  card.innerHTML = `<div class="reveal">
+    <div class="tag">${label}</div>${art}
+    <h1 tabindex="-1">${title}</h1>
+    ${(Array.isArray(description) ? description : [description]).map(paragraph => '<p>' + paragraph + '</p>').join('')}
+    ${step === 1 ? '<p class="dedication">Qué bonito que, desde tan lejos, igual encontremos un ratito para nosotros. ' + sharedHearts + '</p>' : ''}
+    ${step === 3 ? '<p class="postscript">P. D. Mi bonita, si hoy me preguntas qué fue lo más lindo de mi día, probablemente te diga que hablar contigo.</p>' : ''}
+    ${memoryCards}<button id="next">${next}</button>
+    ${isQuestion ? '<button class="alt" id="no">No quiero</button>' : ''}
+    ${step > 0 ? '<button class="alt" id="back">Volver</button>' : ''}
+  </div>`;
+  card.querySelectorAll('.memory').forEach((button, index) => {
+    button.onclick = () => {
+      const content = document.getElementById(button.getAttribute('aria-controls'));
+      content.hidden = !content.hidden;
+      if (content.hidden) openMemories.delete(index);
+      else openMemories.add(index);
+      button.setAttribute('aria-expanded', String(!content.hidden));
+    };
+  });
+  card.querySelector('#next').onclick = async event => {
+    if (isQuestion) return finish('yes');
+    if (step !== 0 || reducedMotion.matches) return goTo(step + 1);
+    const button = event.currentTarget;
+    button.disabled = true;
+    const flap = card.querySelector('.envelope-flap');
+    flap.closest('svg').classList.add('opening');
+    await flap.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(-.65)' }], {
+      duration: 360, easing: 'ease-out', fill: 'forwards'
+    }).finished;
+    if (button.isConnected) goTo(1);
+  };
+  if (step > 0) card.querySelector('#back').onclick = () => goTo(step - 1);
+  if (isQuestion) {
+    const no = card.querySelector('#no');
+    no.style.width = 'min(144px, 50%)';
+    const move = () => {
+      no.style.marginLeft = no.style.marginLeft === 'auto' ? '0' : 'auto';
+    };
+    no.onpointerdown = move;
+    no.onclick = event => {
+      if (event.detail === 0) move();
+    };
+  }
+  renderNavigation();
+}
+
+function celebrate() {
+  if (reducedMotion.matches) return;
+  for (let index = 0; index < 28; index++) {
+    const piece = document.createElement('span');
+    piece.className = 'confetti';
+    piece.textContent = index % 3 ? '♡' : '✦';
+    piece.style.left = `${index * 37 % 100}%`;
+    piece.style.animationDelay = `${index % 7 * .12}s`;
+    piece.onanimationend = () => piece.remove();
+    confetti.append(piece);
+  }
+}
+
+function finish(answer) {
+  const yes = answer === 'yes';
+  const reply = {
+    yes: 'Sí, quiero volver a ser tu novia ♡',
+    think: 'Gracias por la sorpresa. Necesito pensarlo con calma.',
+    no: 'Gracias por la sorpresa, pero no quiero volver.'
+  }[answer];
+  step = -1;
+  card.innerHTML = `<div class="reveal">
+    <div class="tag">${yes ? 'Un nuevo comienzo' : 'A tu ritmo'}</div>${yes ? sealedArt : heart}
+    <h1 tabindex="-1">${yes ? 'Mi bonita ♡' : 'Gracias por leerme'}</h1>
+    <p>${yes ? 'Me hace feliz volver a estar contigo. Ya quiero que me cuentes qué cara pusiste cuando llegaste a la pregunta. Te amo, mi bonita.' : 'Gracias por tu sinceridad. Respeto lo que sientes y tu decisión.'}</p>
+    ${yes ? '<p class="dedication">Te mando un abrazo de aquí hasta allá. ' + sharedHearts + '</p>' : ''}
+    <a class="action" id="reply">Responder por WhatsApp</a>
+    <button class="alt" id="restart">Volver al comienzo</button>
+    <p class="note">Nada se envía automáticamente. Tú decides si quieres compartir tu respuesta.</p>
+  </div>`;
+  const phone = CONFIG.phone.replace(/\D/g, '');
+  card.querySelector('#reply').href = `https://wa.me/${phone}?text=${encodeURIComponent(reply)}`;
+  card.querySelector('#restart').onclick = () => {
+    openMemories.clear();
+    if (CONFIG.audio) {
+      audio.pause();
+      audio.currentTime = 0;
+    }
+    goTo(0);
+  };
+  renderNavigation();
+  focusTitle();
+  const seal = card.querySelector('.seal-white');
+  if (seal && !reducedMotion.matches) {
+    seal.addEventListener('animationend', () => {
+      if (seal.isConnected) celebrate();
+    }, { once: true });
+  }
+}
+
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) confetti.replaceChildren();
+});
+
+render();
+
+</script>
+</body></html>
