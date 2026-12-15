@@ -307,9 +307,9 @@ const heart=`<svg class="art" viewBox="0 0 280 170" role="img" aria-label="Sobre
 </svg>`; 
 
 const memories = [
-  ['☀ Nuestros días', 'Me gusta que hasta una tontera que me pasó en el día se convierta en algo que quiero contarte.'],
-  ['☾ Nuestra compañía', 'Me gusta cuando tenemos tiempo para escucharnos, incluso si uno de los dos anda con pocas ganas de hablar.'],
-  ['♡ Lo que viene', 'Tengo ganas de seguir riéndome contigo y de que todavía nos queden un montón de cosas por contarnos.']
+  ['☀ Nuestras conversaciones', 'Me gustan esos ratitos en que empezamos hablando de una cosa y después ni nos acordamos de por dónde partimos.'],
+  ['☾ Nuestra compañía', 'Cuando el día se hace pesado, me hace bien poder hablar contigo. También quiero que tú sientas que puedes contar conmigo.'],
+  ['♡ Lo que viene', 'Me gustaría seguir conociendo esas cosas tuyas que se van contando de a poquito.']
 ];
 ﻿// Completar solo con un archivo de audio autorizado o un enlace externo aprobado.
 const CONFIG = { audio: '', musicLink: '', phone: '' };
@@ -370,20 +370,20 @@ const letterArt = `<svg class="art" viewBox="0 0 280 170" role="img" aria-label=
 </svg>`;
 const sharedHearts = '<span class="shared-hearts" role="img" aria-label="Un corazón negro y uno blanco">🖤🤍</span>';
 const letter = [
-  'Me gusta la confianza que tenemos para contarnos lo que nos pasa. Saber que te puedo escribir y que tú también puedes buscarme es algo que valoro mucho.',
-  'A veces me acuerdo de algo que hablamos y me dan ganas de escribirte otra vez. También me gusta poder decirte «hoy te extrañé» sin tener que darle tantas vueltas.',
-  'Te amo. Quiero seguir conociéndote y tener más de esos ratitos en que se nos pasa el tiempo hablando. Por eso te hice esta carta y guardé una pregunta para el final.'
+  'Me pasa algo contigo. Cuando me río de alguna tontera, pienso en mandártela. Cuando algo me sale bien, me dan ganas de contártelo. Y cuando veo tu nombre en el teléfono, a veces sonrío antes de saber qué me escribiste.',
+  'Me gusta que contigo puedo decir «hoy te extrañé» en medio de cualquier conversación. Aunque estemos lejos, tú has encontrado la forma de hacerme sentir acompañado. Ojalá yo también te haga sentir así.',
+  'Te amo, Sam. Quiero seguir haciendo tiempo para nosotros, para hablar de lo importante y para que me cuentes hasta lo más chico. Me da un poquito de nervios lo que viene, pero hace rato tengo ganas de preguntártelo.'
 ];
 const screens = [
   ['Una pequeña sorpresa', portrait(bouquets, 'Snoopy con un ramo de flores rojas'), 'Para mi bonita',
-    'Te hice una carta para contarte algo que llevo pensando. Quédate un ratito conmigo.', 'Abrir mi carta ♡'],
+    'Hay cosas que te digo por mensaje y otras que quería escribirte con un poquito más de calma.', 'Abrir mi carta ♡'],
   ['A la distancia', sky, 'Bajo el mismo cielo',
-    'A veces estamos cada uno en lo suyo y me llega un mensaje tuyo. Me gusta esa sensación de saber de ti en medio del día y de que podamos hacernos compañía desde lejos.', 'Continuar'],
+    'Aunque cada uno esté en lo suyo, me gusta que nos hagamos un espacio para conversar. A veces hablamos de todo. Otras veces me basta con saber cómo estás.', 'Continuar'],
   ['Lo cotidiano', notesArt, 'Las pequeñas cosas',
-    'Hay cosas de estar contigo que parecen chiquitas y que yo valoro mucho. Puedes abrirlas en el orden que quieras.', 'Seguir leyendo'],
+    'Quería contarte tres cosas que me gustan de nosotros. Abre la que quieras primero.', 'Seguir leyendo'],
   ['Una carta para ti', letterArt, 'Mi bonita…', letter, 'Tengo una pregunta…'],
   ['Una vez más', portrait(hearts, 'Snoopy mirando un corazón rojo'), '¿Quieres volver a ser mi novia?',
-    'Me gustaría que volviéramos a estar juntos y que lo fuéramos haciendo a nuestro ritmo.', 'Sí, quiero ♡']
+    'Me hace ilusión volver a ser tu novio. Si tú también tienes ganas, podemos ir a nuestro ritmo.', 'Sí, quiero ♡']
 ];
 const dots = document.querySelector('#dots');
 const audio = document.querySelector('#audio');
@@ -529,7 +529,7 @@ function celebrate() {
 function finish(answer) {
   const yes = answer === 'yes';
   const message = {
-    yes: 'Me hace feliz que volvamos a estar juntos. Cuando hablemos, quiero que me cuentes qué pensaste mientras leías la carta. Te amo.',
+    yes: 'Qué lindo que tú también quieras, Sam. Ojalá pudieras ver la sonrisa que me saca pensar en esto. Te amo.',
     think: 'Tómate el tiempo que necesites. Gracias por leer mi carta.',
     no: 'Gracias por tu sinceridad. Respeto lo que sientes y tu decisión.'
   }[answer];
