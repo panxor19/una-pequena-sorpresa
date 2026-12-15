@@ -78,11 +78,11 @@ screens[1][3] = [screens[1][3], 'Me gusta ese ratito en que nos contamos cómo v
 screens[2][1] = notesArt;
 screens[3][1] = letterArt;
 screens[3][3] = [
-  'Mi bonita, todavía me queda pendiente una foto contigo y saber cómo se siente caminar de tu mano. Mientras tanto, hay algo nuestro que me encanta: mi corazón negro y tu corazón blanco. Me da ternura verlos juntos porque enseguida pienso en nosotros dos.',
+  'Todavía me queda pendiente una foto contigo y saber cómo se siente caminar de tu mano. Mientras tanto, hay algo nuestro que me encanta: mi corazón negro y tu corazón blanco. Me da ternura verlos juntos porque enseguida pienso en nosotros dos.',
   'Me gusta que podamos empezar hablando de cualquier cosa del día y terminar riéndonos. Hasta lo más simple me dan ganas de contártelo a ti. Si tuviera que guardar algo de esta etapa, guardaría esos ratitos y, al lado, nuestros dos corazoncitos. 🖤🤍',
   'Hay cosas bien sencillas que me gustan de estar contigo: hacernos un ratito para hablar, escucharte cuando el día se te hace largo y poder decirte «te extrañé hoy» con toda confianza.',
   'Aunque estemos lejos, me hace feliz pensar que conocí por internet a una chica tan bonita y que hoy puedo decirle que la amo mucho. Me encanta que nuestra historia haya empezado así, y tengo muchas ganas de seguir compartiendo cosas contigo. 🖤🤍',
-  'Quería que supieras todo esto antes de hacerte la pregunta, mi bonita. A veces entre mensajes se me quedan cosas por decirte, y hoy quería tomarme el tiempo de escribirte cuánto me importas.'
+  'Quería que supieras todo esto antes de hacerte la pregunta. A veces entre mensajes se me quedan cosas por decirte, y hoy quería tomarme el tiempo de escribirte cuánto me importas.'
 ];
 screens[4][1] = questionArt;
 memories[0][1] += ' Me encanta que cualquier tema termine dándonos conversación.';
@@ -160,7 +160,7 @@ function render() {
     <h1 tabindex="-1">${title}</h1>
     ${(Array.isArray(description) ? description : [description]).map(paragraph => '<p>' + paragraph + '</p>').join('')}
     ${step === 1 ? '<p class="dedication">Qué bonito que, desde tan lejos, igual encontremos un ratito para nosotros. ' + sharedHearts + '</p>' : ''}
-    ${step === 3 ? '<p class="postscript">P. D. Mi bonita, si hoy me preguntas qué fue lo más lindo de mi día, probablemente te diga que hablar contigo.</p>' : ''}
+    ${step === 3 ? '<p class="postscript">P. D. Si hoy me preguntas qué fue lo más lindo de mi día, probablemente te diga que hablar contigo.</p>' : ''}
     ${memoryCards}<button id="next">${next}</button>
     ${isQuestion ? '<button class="alt" id="no">No quiero</button>' : ''}
     ${step > 0 ? '<button class="alt" id="back">Volver</button>' : ''}
@@ -225,7 +225,7 @@ function finish(answer) {
   card.innerHTML = `<div class="reveal">
     <div class="tag">${yes ? 'Un nuevo comienzo' : 'A tu ritmo'}</div>${yes ? sealedArt : heart}
     <h1 tabindex="-1">${yes ? 'Mi bonita ♡' : 'Gracias por leerme'}</h1>
-    <p>${yes ? 'Me hace feliz volver a estar contigo. Ya quiero que me cuentes qué cara pusiste cuando llegaste a la pregunta. Te amo, mi bonita.' : 'Gracias por tu sinceridad. Respeto lo que sientes y tu decisión.'}</p>
+    <p>${yes ? 'Me hace feliz volver a estar contigo. Ya quiero que me cuentes qué cara pusiste cuando llegaste a la pregunta. Te amo.' : 'Gracias por tu sinceridad. Respeto lo que sientes y tu decisión.'}</p>
     ${yes ? '<p class="dedication">Te mando un abrazo de aquí hasta allá. ' + sharedHearts + '</p>' : ''}
     <a class="action" id="reply">Responder por WhatsApp</a>
     <button class="alt" id="restart">Volver al comienzo</button>
