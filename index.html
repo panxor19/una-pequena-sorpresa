@@ -9,6 +9,7 @@
 }
 * { box-sizing: border-box }
 [hidden] { display: none !important }
+html { scroll-padding-top: calc(72px + env(safe-area-inset-top)) }
 body {
   margin: 0;
   min-height: 100vh;
@@ -59,7 +60,8 @@ main { width: 100%; min-width: 0; max-width: 412px; text-align: center }
 .tag::before, .tag::after { content: ''; width: 21px; height: 1px; background: #bf8884; flex: none }
 .art { display: block; width: 100%; max-width: 248px; height: auto; margin: 8px auto 7px }
 .paper[data-scene="0"] .art, .paper[data-scene="1"] .art { max-width: 272px }
-.paper[data-scene="3"] { max-width: 412px }
+.paper[data-scene="1"] { background: linear-gradient(160deg, #faf3f3, #fffaf2 63%) }
+.paper[data-scene="3"] { max-width: 412px; background: linear-gradient(165deg, #fffdf7, #fbf0e4) }
 .paper[data-scene="3"] .art { max-width: 225px }
 h1 {
   font-size: clamp(29px, 8.75vw, 39px);
@@ -72,11 +74,11 @@ h1 {
 h1 em { color: var(--rose); font-weight: normal }
 h1:focus { outline: none }
 p { max-width: 34ch; font-size: 1.025rem; line-height: 1.52; margin: 0 auto 14px; text-wrap: pretty }
-.letter-copy { max-width: 40ch; margin-inline: auto; text-align: left }
-.letter-copy p { max-width: none; margin-bottom: 13px }
+.letter-copy { max-width: 35ch; margin-inline: auto; text-align: left }
+.letter-copy p { max-width: none; margin-bottom: 14px; line-height: 1.6 }
 .letter-copy p:first-child::first-letter { color: var(--rose); font-size: 1.42em; line-height: 1 }
-.dedication, .postscript { color: #78434a; font-size: 1rem; font-style: italic }
-.postscript { padding: 9px 12px; border-left: 2px solid #d6a5a3; background: #f9eae4; border-radius: 4px 12px 12px 4px }
+.dedication, .letter-signature { color: #78434a; font-size: 1rem; font-style: italic }
+.letter-signature { padding-top: 10px; border-top: 1px solid var(--line) }
 .shared-hearts { display: inline-flex; gap: 3px; white-space: nowrap; font-style: normal }
 button, a.action {
   display: flex;
@@ -140,12 +142,28 @@ button:disabled { opacity: .75; cursor: default }
 .memory-icon { display: grid; place-items: center; flex: 0 0 30px; height: 30px; border-radius: 50%; background: #f3dcd6; font-size: 1rem }
 .memory-label { flex: 1 }
 .memoryText { background: #fffaf4; border: 1px solid var(--line); border-radius: 0 0 13px 13px; padding: 9px 13px 12px; font-size: 1rem; line-height: 1.5 }
-.dots { display: flex; justify-content: center; margin: 5px 0 0 }
-.dots button { display: grid; place-items: center; width: 44px; height: 44px; min-height: 44px; background: transparent; box-shadow: none; padding: 0 }
-.dots span { width: 7px; height: 7px; border-radius: 9px; background: #a97778 }
-.dots [aria-current=step] span { width: 24px; background: var(--rose) }
+.dots {
+  position: sticky;
+  top: calc(8px + env(safe-area-inset-top));
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 1px;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto 12px;
+  padding: 2px 5px;
+  border: 1px solid #e7cbc6;
+  border-radius: 28px;
+  background: #fff8f2;
+  box-shadow: 0 5px 16px #64343e15;
+}
+.dots button { display: grid; place-items: center; width: 44px; height: 44px; min-height: 44px; background: transparent; box-shadow: none; padding: 0; border-radius: 50%; color: #875762 }
+.dots svg { width: 18px; height: 18px }
+.dots [aria-current=step] { background: #f4dfe0; color: #80384a }
 .note { color: var(--muted); font: .79rem/1.5 system-ui, sans-serif }
 .paper .note { margin: 8px auto 0; max-width: 34ch }
+main > .note { margin-top: 12px }
 .opening-paper, .shooting-star { opacity: 0 }
 .envelope-flap { transform-origin: 161px 106px }
 .confetti-field { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 3 }
@@ -165,7 +183,7 @@ button:disabled { opacity: .75; cursor: default }
 }
 @media (hover: hover) {
   button:not(:disabled):hover, a.action:hover { filter: brightness(.95) }
-  .dots button:hover span { background: var(--rose) }
+  .dots button:hover { background: #f4dfe0 }
 }
 @media (prefers-reduced-motion: no-preference) {
   button, a.action { transition: transform .18s var(--ease), background-color .2s, filter .2s }
@@ -205,7 +223,7 @@ button:disabled { opacity: .75; cursor: default }
 @keyframes icon-bounce { 50% { transform: translateY(-3px) scale(1.13) } }
 @keyframes seal-black { from { opacity: 0; transform: translate(-20px,-12px) } }
 @keyframes seal-white { from { opacity: 0; transform: translate(20px,-12px) } }
-</style></head><body><main><button class="music" id="music" hidden>♫ Activar música</button><audio id="audio" preload="none" loop></audio><section class="paper" id="card"></section><nav class="dots" id="dots" aria-label="Escenas de la carta"></nav><div class="note">Hecho con cariño, solo para ti ♡</div></main>
+</style></head><body><main><button class="music" id="music" hidden>♫ Activar música</button><audio id="audio" preload="none" loop></audio><nav class="dots" id="dots" aria-label="Escenas de la carta"></nav><section class="paper" id="card"></section><div class="note">Hecho con cariño, solo para ti ♡</div></main>
 <div class="confetti-field" id="confetti" aria-hidden="true"></div><script>
 function dogArt(scene) {
   const isCelebration = scene === 'celebration';
@@ -245,14 +263,16 @@ function dogArt(scene) {
       <path d="m184 62 3-1" stroke="#b3949e" stroke-width="1.5"/>
       <path d="M139 52v5m18 24q8 5 15 0" fill="none"/>
       <path d="M115 98h32" stroke="#a34c60" stroke-width="6"/>
-      <rect x="130" y="104" width="61" height="40" rx="4" fill="url(#envelope)" stroke="#96575e" stroke-width="1.7"/>
+      ${scene === 'question'
+        ? '<path d="M160 142c-9-6-27-16-27-28 0-15 17-17 27-5 10-12 27-10 27 5 0 12-18 22-27 28Z" fill="#c76c83" stroke="#8e3e50" stroke-width="1.7"/><path d="m141 114 3-3" fill="none" stroke="#f7ccd4" stroke-width="2"/>'
+        : `<rect x="130" y="104" width="61" height="40" rx="4" fill="url(#envelope)" stroke="#96575e" stroke-width="1.7"/>
       <path d="m132 141 17-15m40 15-17-15" stroke="#b76d77" stroke-width="1.2" fill="none"/>
       <path class="envelope-flap" d="m131 106 27 20q3 2 6 0l26-20z" fill="#fae3dc" stroke="#986268" stroke-width="1.4"/>
       ${scene === 'opening' ? `<g class="opening-paper" fill="#fffaf1" stroke="#96575e" stroke-width="1.25">
         <rect x="141" y="103" width="39" height="19" rx="2"/>
         <path d="M148 109h23m-23 5h17" fill="none"/>
       </g>` : ''}
-      ${seal}
+      ${seal}`}
       <path d="M112 119q9 10 24 1" fill="none"/>
       <path d="M218 128q-12-13 3-24l-5-10 12 6 6-11 4 14q12 4 12 11l7 3-7 3q-7 16-32 8z" fill="#f4d35e"/>
       <path d="m226 131-4 9m11-9 4 9m0-27h1m-14 8q5 5 9 0" fill="none" stroke-width="2"/>
@@ -261,7 +281,19 @@ function dogArt(scene) {
   </svg>`;
 }
 
-const sky = `<svg class="art" viewBox="0 0 280 170" role="img" aria-label="Dos casitas iluminadas bajo la misma luna">
+function littleDog(x, y, scale) {
+  return `<g transform="translate(${x} ${y}) scale(${scale})" stroke="#3d2c32" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="32" cy="43" rx="15" ry="12" fill="#fffaf6"/>
+    <path d="M21 43q-8-2-12-8-3 8 10 13M31 49q7 6 17 4" fill="#fffaf6"/>
+    <path d="M27 35c-11 0-17-8-16-17C13 5 27 1 39 7q7 4 9 11 15-2 17 7 1 11-18 12Z" fill="#fffaf6"/>
+    <path d="M24 12c-11-5-12 19-1 23 6 1 6-6 5-13Z" fill="#3d2c32"/>
+    <ellipse cx="64" cy="23" rx="4.5" ry="3.4" fill="#3d2c32"/>
+    <path d="M42 20v1m7 9q4 2 7-1" fill="none"/>
+    <path d="M28 38h13" stroke="#a34c60" stroke-width="3"/>
+  </g>`;
+}
+
+const sky = `<svg class="art" viewBox="0 0 280 170" role="img" aria-label="Un perrito mira la luna entre dos casitas iluminadas">
   <defs>
     <linearGradient id="night" x2=".2" y2="1">
       <stop stop-color="#272840"/><stop offset="1" stop-color="#795468"/>
@@ -292,7 +324,8 @@ const sky = `<svg class="art" viewBox="0 0 280 170" role="img" aria-label="Dos c
       <rect class="window-light" x="199" y="116" width="18" height="18" rx="2" fill="#ffdfa0"/>
       <path d="M72 117v16m-8-8h16m128-8v16m-8-8h16" stroke="#8c5860" stroke-width="1.2"/>
     </g>
-    <path d="M141 117c-22-14-8-30 0-16 8-14 22 2 0 16" fill="#efaeaf"/>
+    <path class="art-sparkle" d="M141 110c-14-9-5-19 0-10 5-9 14 1 0 10" fill="#efaeaf"/>
+    ${littleDog(119, 115, .68)}
   </g>
 </svg>`;
 const heart=`<svg class="art" viewBox="0 0 280 170" role="img" aria-label="Sobre rosa con un sello de corazón y estrellas">
@@ -308,11 +341,15 @@ const heart=`<svg class="art" viewBox="0 0 280 170" role="img" aria-label="Sobre
   </g>
 </svg>`; 
 
-const memories=[['☀ Nuestros días','Me gusta que podamos compartir hasta las cosas más sencillas de nuestro día.'],['☾ Nuestra compañía','Incluso estando lejos, es bonito sentir que podemos estar presentes el uno para el otro.'],['♡ Lo que viene','Tengo ganas de seguir haciendo recuerdos contigo.']];
+const memories = [
+  ['☀ Nuestros días', 'Me gusta que hasta una tontera que me pasó en el día se convierta en algo que quiero contarte.'],
+  ['☾ Nuestra compañía', 'Me gusta cuando tenemos tiempo para escucharnos, incluso si uno de los dos anda con pocas ganas de hablar.'],
+  ['♡ Lo que viene', 'Tengo ganas de seguir riéndome contigo y de que, con el tiempo, también podamos hacerlo en persona.']
+];
 ﻿// Completar solo con un archivo de audio autorizado o un enlace externo aprobado.
 const CONFIG = { audio: '', musicLink: '', phone: '' };
 const card = document.querySelector('#card');
-const notesArt = `<svg class="art" viewBox="0 0 280 170" role="img" aria-label="Pajarito rodeado de mensajes">
+const notesArt = `<svg class="art" viewBox="0 0 280 170" role="img" aria-label="Un perrito y un pajarito bajo dos mensajes">
   <defs>
     <linearGradient id="notes-wash" x2=".8" y2="1"><stop stop-color="#f4d7d8"/><stop offset="1" stop-color="#faefd9"/></linearGradient>
   </defs>
@@ -327,13 +364,14 @@ const notesArt = `<svg class="art" viewBox="0 0 280 170" role="img" aria-label="
     <path d="M203 63c-19-11-7-23 0-13 7-10 19 2 0 13" fill="#b65966"/>
   </g>
   <path class="art-sparkle" d="M139 34q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9Z" fill="#ad685e"/>
-  <ellipse cx="140" cy="151" rx="39" ry="5" fill="#e6ccb3"/>
-  <g stroke="#3d2c32" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="139" cy="151" rx="61" ry="5" fill="#e6ccb3"/>
+  ${littleDog(66, 100, .9)}
+  <g transform="translate(18 0)" stroke="#3d2c32" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
     <path d="M118 132q-14-17 4-32l-5-15 13 8 9-14 4 17q21 4 22 17l12 6-13 3q-5 18-37 14z" fill="#f4d35e"/>
     <path d="m132 136-7 12m19-12 5 10m-4-38h1m-21 11q8 8 16 2" fill="none"/>
   </g>
 </svg>`;
-const letterArt = `<svg class="art" viewBox="0 0 280 170" role="img" aria-label="Carta desplegada sobre un sobre rosa">
+const letterArt = `<svg class="art" viewBox="0 0 280 170" role="img" aria-label="Carta desplegada con un perrito dibujado en el papel">
   <defs>
     <linearGradient id="letter-wash" x2=".7" y2="1"><stop stop-color="#f3d4d3"/><stop offset="1" stop-color="#f9ead3"/></linearGradient>
   </defs>
@@ -351,7 +389,8 @@ const letterArt = `<svg class="art" viewBox="0 0 280 170" role="img" aria-label=
         <rect x="99" y="21" width="84" height="108" rx="5" fill="#fffaf1"/>
         <path d="M110 30h62v78h-62z" stroke="#e7c2b9" stroke-width="1" fill="none"/>
         <path d="M117 66h48m-48 11h48m-48 11h33" stroke="#c8998d" stroke-width="1.45" stroke-linecap="round"/>
-        <path d="M141 56c-20-10-7-24 0-14 7-10 20 4 0 14" fill="#b65966" stroke="none"/>
+        ${littleDog(119, 35, .43)}
+        <path d="M157 48c-9-5-4-11 0-6 4-5 9 1 0 6" fill="#b65966" stroke="none"/>
       </g>
     </g>
     <path d="m73 91 67 31 67-31v49q0 6-6 6H79q-6 0-6-6Z" fill="#f5cfc9"/>
@@ -360,34 +399,34 @@ const letterArt = `<svg class="art" viewBox="0 0 280 170" role="img" aria-label=
 </svg>`;
 const sharedHearts = '<span class="shared-hearts" role="img" aria-label="Un corazón negro y uno blanco">🖤🤍</span>';
 const letter = [
-  'Todavía tenemos pendiente una foto juntos y caminar de la mano. Me hace ilusión pensar en ese día.',
-  'Me gusta que podamos empezar hablando de cualquier cosa del día y terminar riéndonos. Hasta lo más simple me dan ganas de contártelo a ti. Si tuviera que guardar algo de esta etapa, guardaría esos ratitos. 🖤🤍',
-  'Hay cosas bien sencillas que me gustan de estar contigo: hacernos un ratito para hablar, escucharte cuando el día se te hace largo y poder decirte «te extrañé hoy» con toda confianza.',
-  'Aunque estemos lejos, me hace feliz pensar que conocí por internet a una chica tan bonita y que hoy puedo decirle que la amo mucho. Me encanta que nuestra historia haya empezado así, y tengo muchas ganas de seguir compartiendo cosas contigo. 🖤🤍',
-  'Quería que supieras todo esto antes de hacerte la pregunta. A veces entre mensajes se me quedan cosas por decirte, y hoy quería tomarme el tiempo de escribirte cuánto me importas.'
+  'Todavía tenemos pendiente una foto juntos y caminar de la mano. Me hace ilusión pensar en ese día. Mientras tanto, me encanta que podamos estar presentes en la vida del otro desde donde estamos.',
+  'A veces me acuerdo de algo que hablamos y me dan ganas de escribirte otra vez. También me gusta poder decirte «hoy te extrañé» sin tener que darle tantas vueltas.',
+  'Te amo. Quiero seguir conociéndote y tener más de esos ratitos en que se nos pasa el tiempo hablando. Por eso te hice esta carta y guardé una pregunta para el final.'
 ];
 const screens = [
   ['Una pequeña sorpresa', dogArt('opening'), 'Para mi bonita',
-    'Hay algo que quiero preguntarte, pero antes quiero mostrarte una cosita.', 'Abrir mi carta ♡'],
-  ['A la distancia', sky, 'Bajo el mismo cielo', [
-    'Aunque estemos lejos y todavía no podamos abrazarnos, me gusta saber que estás ahí. La distancia no impide que nos acompañemos.',
-    'Me gusta ese ratito en que nos contamos cómo va el día. Hasta en los días tranquilos, saber de ti me alegra.'
-  ], 'Continuar'],
+    'Te hice una carta para contarte algo que llevo pensando. Quédate un ratito conmigo.', 'Abrir mi carta ♡'],
+  ['A la distancia', sky, 'Bajo el mismo cielo',
+    'Hay días en que me gustaría sentarme a tu lado, aunque estuviéramos haciendo cada uno lo suyo. Por ahora, qué lindo que podamos acompañarnos desde tan lejos.', 'Continuar'],
   ['Lo cotidiano', notesArt, 'Las pequeñas cosas',
-    'Toca cada una de estas pequeñas cosas que hacen especiales mis días contigo.', 'Seguir leyendo'],
+    'Hay cosas de estar contigo que parecen chiquitas y que yo valoro mucho. Puedes abrirlas en el orden que quieras.', 'Seguir leyendo'],
   ['Una carta para ti', letterArt, 'Mi bonita…', letter, 'Tengo una pregunta…'],
   ['Una vez más', dogArt('question'), '¿Quieres volver a ser mi novia?',
-    'Me gustaría volver a elegirnos y seguir descubriendo lo que podemos construir juntos.', 'Sí, quiero ♡']
+    'Me gustaría que volviéramos a estar juntos y que lo fuéramos haciendo a nuestro ritmo.', 'Sí, quiero ♡']
 ];
-memories[0][1] += ' Me encanta que cualquier tema termine dándonos conversación.';
-memories[1][1] += ' Me gusta el tiempo que nos hacemos para escucharnos.';
-memories[2][1] += ' Y me dan ganas de algo más sencillo: seguir riéndonos juntos.';
 const dots = document.querySelector('#dots');
 const audio = document.querySelector('#audio');
 const music = document.querySelector('#music');
 const confetti = document.querySelector('#confetti');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const openMemories = new Set();
+const sceneIcons = [
+  '<rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="m3.5 6 6.5 5 6.5-5"/>',
+  '<path d="M16.5 12.5a7 7 0 0 1-9-9 7 7 0 1 0 9 9Z"/><path d="M14 4v4m-2-2h4"/>',
+  '<path d="M4 4.5h12a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 16 13.5H8L4 16v-2.5A1.5 1.5 0 0 1 2.5 12V6A1.5 1.5 0 0 1 4 4.5Zm2 3.5h8m-8 2.5h5"/>',
+  '<rect x="4.5" y="2.5" width="11" height="15" rx="2"/><path d="M7.5 7h5m-5 3h5m-5 3h3"/>',
+  '<path d="M10 16c-.9-.6-6.7-4.5-6.7-8.1A3.7 3.7 0 0 1 10 5.8a3.7 3.7 0 0 1 6.7 2.1c0 3.6-5.8 7.5-6.7 8.1Z"/>'
+];
 let step = 0;
 
 if (CONFIG.audio) {
@@ -434,7 +473,9 @@ function goTo(scene) {
 
 function renderNavigation() {
   dots.innerHTML = screens.map((scene, index) =>
-    `<button type="button" aria-label="${scene[2].startsWith('¿') ? 'Una pregunta' : scene[2]}" ${index === step ? 'aria-current="step"' : ''}><span></span></button>`
+    `<button type="button" aria-label="${index === screens.length - 1 ? 'Una pregunta' : scene[2]}" ${index === step ? 'aria-current="step"' : ''}>
+      <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${sceneIcons[index]}</svg>
+    </button>`
   ).join('');
   Array.from(dots.children).forEach((button, index) => {
     button.onclick = () => goTo(index);
@@ -457,9 +498,9 @@ function render() {
     <h1 tabindex="-1">${step === 0 ? 'Para <em>mi bonita</em>' : title}</h1>
     ${step === 3 ? `<div class="letter-copy">
       ${paragraphs}
-      <p class="postscript">P. D. Si hoy me preguntas qué fue lo más lindo de mi día, probablemente te diga que hablar contigo.</p>
+      <p class="letter-signature">Con cariño,<br>Héctor</p>
     </div>` : paragraphs}
-    ${step === 1 ? '<p class="dedication">Qué bonito que, desde tan lejos, igual encontremos un ratito para nosotros. ' + sharedHearts + '</p>' : ''}
+    ${step === 1 ? '<p class="dedication">' + sharedHearts + '</p>' : ''}
     ${memoryCards}
     <div class="actions">
       <button id="next">${next}</button>
@@ -517,7 +558,7 @@ function celebrate() {
 function finish(answer) {
   const yes = answer === 'yes';
   const message = {
-    yes: 'Me hace feliz volver a estar contigo. Ya quiero que me cuentes qué cara pusiste cuando llegaste a la pregunta. Te amo.',
+    yes: 'Me hace feliz que volvamos a estar juntos. Cuando hablemos, quiero que me cuentes qué pensaste mientras leías la carta. Te amo.',
     think: 'Tómate el tiempo que necesites. Gracias por leer mi carta.',
     no: 'Gracias por tu sinceridad. Respeto lo que sientes y tu decisión.'
   }[answer];
